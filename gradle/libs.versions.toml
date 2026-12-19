@@ -1,9 +1,9 @@
 [versions]
-kotlin = "2.3.21"
+kotlin = "2.4.0"
 detekt = "2.0.0-alpha.3"
 ktlint = "14.0.1"
 jacoco = "0.8.14"
-jackson = "2.19.2"
+jackson = "2.23.0"
 jackson-databind-nullable = "0.2.10"
 jakarta-annotation = "3.0.0"
 javax-jaxrs = "2.1.1"
@@ -17,10 +17,10 @@ assertk = "0.28.1"
 mockk = "1.14.9"
 spring-mockk = "5.0.1"
 biweekly = "0.6.8"
-jsoup = "1.23.2"
+jsoup = "1.24.1"
 rometools = "2.1.0"
 klaxon = "5.6"
-logback = "1.6.3"
+logback = "1.6.8"
 slf4j = "2.0.18"
 handlebars = "4.5.4"
 microsoft-playwright = "1.65.1"
@@ -29,7 +29,7 @@ kotlin-logging = "8.0.4"
 otel = "1.68.0"
 otel-instrumentation = "2.34.0-alpha"
 twelvemonkeys = "3.13.1"
-commonmark = "0.30.0"
+commonmark = "0.33.0"
 flexmark = "0.64.8"
 
 [libraries]
@@ -47,7 +47,8 @@ spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter",
 
 
 jackson-core = { module = "com.fasterxml.jackson.core:jackson-core", version.ref = "jackson" }
-jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version.ref = "jackson" }
+# Jackson annotations use major.minor versions since 2.20.
+jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version = "2.23" }
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
 jackson-databind-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
 jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
@@ -92,7 +93,7 @@ axe-core-playwright = { module = "com.deque.html.axe-core:playwright", version.r
 json = { module = "org.json:json", version = "20260719" }
 
 google-api-client = { module = "com.google.api-client:google-api-client", version = "2.9.0" }
-google-auth-library-oauth2-http = { module = "com.google.auth:google-auth-library-oauth2-http", version = "1.49.0" }
+google-auth-library-oauth2-http = { module = "com.google.auth:google-auth-library-oauth2-http", version = "1.60.0" }
 google-api-services-sheets = { module = "com.google.apis:google-api-services-sheets", version = "v4-rev20251110-2.0.0" }
 
 kotlin-logging = { module = "io.github.oshai:kotlin-logging-jvm", version.ref = "kotlin-logging" }

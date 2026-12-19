@@ -29,7 +29,7 @@ kotlin-logging = "8.0.4"
 otel = "1.68.0"
 otel-instrumentation = "2.34.0-alpha"
 twelvemonkeys = "3.13.1"
-commonmark = "0.30.0"
+commonmark = "0.33.0"
 flexmark = "0.64.8"
 
 [libraries]

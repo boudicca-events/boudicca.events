@@ -120,7 +120,7 @@ fun mapGenre(jsonArray: JSONArray): String? {
     return list
         .sortedWith(
             Comparator
-                .comparing<Pair<String, Int>?, Int?> { it.second }
+                .comparing<Pair<String, Int>, Int> { it.second }
                 .reversed()
                 .then(Comparator.comparing { it.first }),
         ).firstOrNull()

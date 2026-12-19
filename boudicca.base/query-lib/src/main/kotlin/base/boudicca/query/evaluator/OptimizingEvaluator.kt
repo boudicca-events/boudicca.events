@@ -144,7 +144,7 @@ class OptimizingEvaluator(
                                 listOf(Pair(entryIndex, value?.lowercase()))
                             }
                         },
-                        Comparator.naturalOrder<String?>(),
+                        nullsFirst<String>(),
                     )
                 }
             index.search { it?.compareTo(lowerCase) ?: -1 }

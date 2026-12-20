@@ -24,6 +24,11 @@ detekt {
 
 val versionCatalog = versionCatalogs.named("libs")
 dependencies {
+    constraints {
+        add("ktlint", versionCatalog.findLibrary("logback").get()) {
+            because("ktlint CLI bundles an older Logback version")
+        }
+    }
     implementation(versionCatalog.findLibrary("slf4j").get())
     implementation(versionCatalog.findLibrary("kotlin-logging").get())
     implementation(versionCatalog.findLibrary("otel-api").get())

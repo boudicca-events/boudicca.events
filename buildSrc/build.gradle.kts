@@ -9,6 +9,11 @@ repositories {
 
 dependencies {
     implementation(libs.bundles.boudicca.plugins)
+    constraints {
+        implementation(libs.guava) {
+            because("OpenAPI Generator still depends on a vulnerable Guava release")
+        }
+    }
 }
 
 kotlin {

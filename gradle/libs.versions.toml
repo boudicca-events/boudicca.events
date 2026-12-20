@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.0"
+kotlin = "2.4.21"
 detekt = "2.0.0-alpha.3"
 ktlint = "14.0.1"
 jacoco = "0.8.14"
@@ -10,8 +10,8 @@ javax-jaxrs = "2.1.1"
 spring-openapi-starter = "3.0.1"
 spring = "7.1.0"
 spring-boot = "4.2.0"
-swagger-core-version = "2.2.20"
-org-openapi-generator-gradle-plugin = "7.2.0"
+swagger-core-version = "2.2.56"
+org-openapi-generator-gradle-plugin = "7.28.0"
 junit-jupiter = "6.0.2"
 assertk = "0.28.1"
 mockk = "1.14.9"
@@ -92,14 +92,15 @@ axe-core-playwright = { module = "com.deque.html.axe-core:playwright", version.r
 
 json = { module = "org.json:json", version = "20260719" }
 
+guava = { module = "com.google.guava:guava", version = "33.8.0-jre" }
 google-api-client = { module = "com.google.api-client:google-api-client", version = "2.9.0" }
 google-auth-library-oauth2-http = { module = "com.google.auth:google-auth-library-oauth2-http", version = "1.60.0" }
 google-api-services-sheets = { module = "com.google.apis:google-api-services-sheets", version = "v4-rev20251110-2.0.0" }
 
 kotlin-logging = { module = "io.github.oshai:kotlin-logging-jvm", version.ref = "kotlin-logging" }
 
-micrometer-core = { module = "io.micrometer:micrometer-core", version = "1.16.6" }
-micrometer-otel-bridge = { module = "io.micrometer:micrometer-tracing-bridge-otel", version = "1.6.5" }
+micrometer-core = { module = "io.micrometer:micrometer-core", version = "1.18.1" }
+micrometer-otel-bridge = { module = "io.micrometer:micrometer-tracing-bridge-otel", version = "1.8.1" }
 otel-api = { module = "io.opentelemetry:opentelemetry-api", version.ref = "otel" }
 otel-sdk = { module = "io.opentelemetry:opentelemetry-sdk", version.ref = "otel" }
 otel-exporter = { module = "io.opentelemetry:opentelemetry-exporter-otlp", version.ref = "otel" }

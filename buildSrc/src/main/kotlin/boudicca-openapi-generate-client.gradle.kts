@@ -26,27 +26,13 @@ dependencies {
     implementation(versionCatalog.findBundle("openapi-generate-client").get())
 }
 
-interface Injected {
-    @get:Inject
-    val fs: FileSystemOperations
-}
+val openApiSpec = layout.file(openapi.elements.map { it.single().asFile })
 
 val openApiPackageName = project.name.substring(0, project.name.lastIndexOf("-"))
 tasks.register<GenerateTask>("generateJavaClient") {
-    val injected = project.objects.newInstance<Injected>()
-    doFirst {
-        injected.fs.delete {
-            delete(outputDir.get())
-        }
-    }
-    inputs.files(openapi)
-    inputSpec.set(getInputSpecProvider())
-    outputDir.set(
-        layout.buildDirectory
-            .dir("generated/java")
-            .get()
-            .toString(),
-    )
+    cleanupOutput.set(true)
+    inputSpec.set(openApiSpec)
+    outputDir.set(layout.buildDirectory.dir("generated/java"))
     generatorName.set("java")
     library.set("native")
     additionalProperties.put("supportUrlQuery", "false")
@@ -59,22 +45,11 @@ tasks.register<GenerateTask>("generateJavaClient") {
 }
 
 tasks.register<GenerateTask>("generateTypescriptClient") {
-    val injected = project.objects.newInstance<Injected>()
-    doFirst {
-        injected.fs.delete {
-            delete(outputDir.get())
-        }
-    }
-    inputs.files(openapi)
-    inputSpec.set(getInputSpecProvider())
-    outputDir.set(
-        layout.buildDirectory
-            .dir("generated/typescript")
-            .get()
-            .toString(),
-    )
+    cleanupOutput.set(true)
+    inputSpec.set(openApiSpec)
+    outputDir.set(layout.buildDirectory.dir("generated/typescript"))
     generatorName.set("typescript-axios")
-    templateDir.set(project.rootDir.resolve("typescript_generator_overrides").path)
+    templateDir.set(project.rootDir.resolve("typescript_generator_overrides"))
     configOptions.putAll(
         mapOf(
             "npmName" to "@boudicca/$openApiPackageName",
@@ -113,8 +88,3 @@ tasks.withType<Javadoc>().configureEach {
         addBooleanOption("quiet", true)
     }
 }
-
-fun getInputSpecProvider(): Provider<String> =
-    provider {
-        openapi.files.firstOrNull()?.path
-    }

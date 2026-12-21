@@ -182,12 +182,12 @@ class LinzTermineCollector : EventCollector {
             }.distinctBy { it.id }
     }
 
-    private fun findTag(event: Element): Pair<Int, String>? {
-        val tagElement = event.select("tags").first()?.child(0)
+    internal fun findTag(event: Element): Pair<Int, String>? {
+        val tagElement = event.selectFirst("tags > tag")
         return if (tagElement != null) {
             Pair(tagElement.attr("id").toInt(), tagElement.text())
         } else {
-            null
+            event.attr("roottag").toIntOrNull()?.let { it to it.toString() }
         }
     }
 

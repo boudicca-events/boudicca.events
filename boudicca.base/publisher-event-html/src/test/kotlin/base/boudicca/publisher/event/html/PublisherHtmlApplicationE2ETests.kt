@@ -265,38 +265,32 @@ class PublisherHtmlApplicationE2ETests : E2ETestFixture() {
         events: List<Event>,
         filters: Map<String, List<String>>,
     ) {
+        val allEvents =
+            events +
+                listOf(
+                    Event("First new event", OffsetDateTime.now(), mapOf("city" to "Linz")),
+                    Event("Second new event", OffsetDateTime.now(), mapOf("city" to "Linz")),
+                )
         every { searchServiceCaller.search(any()) } answers {
-            val queryArgument = it.invocation.args.first() as QueryDTO
-            if (queryArgument.offset == 30) {
-                SearchResultDTO(
-                    listOf(
-                        Event(
-                            "Cultural Event at Posthof",
-                            OffsetDateTime.now(),
-                            mapOf("city" to "Linz", "url" to "http://url.com"),
-                        ),
-                    ),
-                    1,
-                    null,
-                )
-            } else {
-                SearchResultDTO(
-                    events,
-                    events.size,
-                    null,
-                )
-            }
+            val query = firstArg<QueryDTO>()
+            SearchResultDTO(allEvents.drop(query.offset).take(query.size), allEvents.size, null)
         }
         every { searchServiceCaller.getFiltersFor(any()) } returns filters
 
         page.navigate("http://localhost:$port")
 
-        page.locator("button[id='loadMoreButton']").click()
+        val loadMore = page.locator("#loadMoreButton")
+        val cards = page.locator("#eventsContainer > .event")
+        loadMore.press("Enter")
+        assertThat(cards).hasCount(allEvents.size)
+        assertThat(cards.nth(events.size)).isFocused()
 
-        val events = page.querySelectorAll(".event")
-        val eventSize = events.size
+        page.keyboard().press("Tab")
+        assertThat(cards.last()).isFocused()
 
-        assertEquals(eventSize, 31) { "Expected 31 event, but found $eventSize events." }
+        loadMore.press("Enter")
+        assertThat(page.locator("#endOfResults")).isFocused()
+        assertThat(loadMore).isHidden()
     }
 
     private fun setupSearchServiceCaller(

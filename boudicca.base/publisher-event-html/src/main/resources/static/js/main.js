@@ -287,10 +287,16 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             const response = await fetch(apiUrl);
             const ssrDomEventString = await response.text();
+            const shouldMoveFocus = document.activeElement === loadMoreButton;
             updateResultsDisplay(ssrDomEventString, false);
             const newEvents = parser.parseFromString(ssrDomEventString, "text/html");
-            initModals([...newEvents.body.children]);
+            const cards = newEvents.querySelectorAll(".event");
+            initModals(cards);
             eventsContainer.append(...newEvents.body.children);
+            if (shouldMoveFocus) {
+                const target = cards[0] ?? document.getElementById("endOfResults");
+                target.focus();
+            }
             goToSearch(paramsAsString);
         } catch (e) {
             console.error(e);
